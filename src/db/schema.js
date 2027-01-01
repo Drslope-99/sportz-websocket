@@ -9,9 +9,13 @@ import {
   uniqueIndex,
 } from "drizzle-orm/pg-core";
 
-const matchStatus = pgEnum("match_status", ["scheduled", "live", "finished"]);
+export const matchStatus = pgEnum("match_status", [
+  "scheduled",
+  "live",
+  "finished",
+]);
 
-const matches = pgTable(
+export const matches = pgTable(
   "matches",
   {
     id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
@@ -32,7 +36,7 @@ const matches = pgTable(
   ],
 );
 
-const commentary = pgTable(
+export const commentary = pgTable(
   "commentary",
   {
     id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
@@ -59,5 +63,3 @@ const commentary = pgTable(
     ),
   ],
 );
-
-module.exports = { matchStatus, matches, commentary };
